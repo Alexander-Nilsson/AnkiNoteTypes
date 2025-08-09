@@ -1,0 +1,16 @@
+{
+    "modelName": "Mnemonics",
+    "inOrderFields": [
+        "Mnemonic Image (Burning, Exploding. Use a picture)",
+        "-Second Mnemonic Image",
+        "Meaning of this mnemonic (Masculine, feminine)",
+        "Example word for this mnemonic (With pictures)",
+        "Optional (Any extra info (Back side of both cards))",
+        "(Just for copy/paste)"
+    ],
+    "cardTemplates": [
+        "What's the mnemonic mean?",
+        "What's the mnemonic for __?",
+        "SecondMnemonic"
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "modelName": "Thai alphabet",
+    "inOrderFields": [
+        "MTA - image",
+        "Sound",
+        "Thai symbol",
+        "Mnemonic Thai",
+        "Mnemonic IPA",
+        "Mnemonic English",
+        "Consonant Class",
+        "Frequency",
+        "Back",
+        "Audio",
+        "DrawOrder",
+        "Mnemonic pic",
+        "My Thai alphabet - English name",
+        "tone class",
+        "Thai name",
+        "phonetic",
+        "phonetic2",
+        "ISO 11940",
+        "key",
+        "MTA reasoning/extra mnemonic"
+    ],
+    "cardTemplates": [
+        "Thai -> Pronounciation",
+        "Pronounciation -> Thai",
+        "Thai -> Mnemonic",
+        "Mnemonic -> Thai",
+        "Mnemonic -> Pronounciation"
+    ]
+}

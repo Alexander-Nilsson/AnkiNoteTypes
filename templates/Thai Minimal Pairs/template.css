@@ -1,0 +1,92 @@
+@import url("_Prettify_Nord.css");
+
+.card {
+    font-family: arial;
+    font-size: 20px;
+    text-align: center;
+    color: black;
+    background-color: white;
+}
+
+#correctBox {
+    border: 2px solid #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    background: linear-gradient(to bottom, rgba(76, 175, 80, 0.05), transparent);
+    position: relative;
+}
+
+/* Hide Anki sound buttons and replay icons */
+.replay-button,
+[sound],
+.soundLink {
+    display: none !important;
+}
+
+/* Hide standard sound elements */
+img[src$="play.png"],
+img[src$="play.svg"] {
+    display: none !important;
+}
+
+
+@keyframes highlight {
+    0% {
+        background-color: transparent;
+        box-shadow: none;
+        transform: scale(1);
+    }
+    50% {
+        background-color: rgba(255, 235, 59, 0.3);
+        box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        transform: scale(1.02);
+    }
+    100% {
+        background-color: transparent;
+        box-shadow: none;
+        transform: scale(1);
+    }
+}
+
+.highlight {
+    animation: highlight 1s ease-in-out;
+}
+
+.box {
+    display: inline-block;
+    border: 2px solid #333;
+    padding: 8px;
+    font-size: 1.4em;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.ipa {
+    font-size: 0.7em;
+    display: inline-flex;
+    color: #20B2AA;
+    padding: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.container {
+    border: 0px solid;
+    display: table;
+    margin: auto;
+}
+
+.or {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 0 15px;
+    font-style: italic;
+    color: #666;
+}
+
+.translation {
+    font-size: 0.6em;
+    display: block;
+    color: #777;
+    margin-top: 3px;
+}

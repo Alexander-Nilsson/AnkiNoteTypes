@@ -1,0 +1,27 @@
+@import url("_Prettify_Nord.css");
+@import url("_ZH_tags_style.css");
+
+:root {
+    --card-text-align: center;
+  }
+
+.front {
+	font-family: Simsun;
+	font-size: 65px;
+	margin: auto;
+}
+
+/* ----------------------IMAGES---------------------- */
+
+
+.image-container {
+  display: flex;
+  justify-content: center; /* Centers the images horizontally */
+	align-items: center;
+  gap: 0px; /* Adjusts the space between images */
+}
+
+
+/*Start of style added by resize image add-on. Don't edit directly or the edition will be lost. Edit via the add-on configuration */
+.mobile .card img {height:unset  !important; width:unset  !important;}
+/*End of style added by resize image add-on*/

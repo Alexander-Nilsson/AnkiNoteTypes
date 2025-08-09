@@ -1,0 +1,26 @@
+{
+    "modelName": "Thai Minimal Pairs",
+    "inOrderFields": [
+        "Word 1",
+        "Recording 1",
+        "Word 1 IPA",
+        "Word 1 English",
+        "Word 2",
+        "Recording 2",
+        "Word 2 IPA",
+        "Word 2 English",
+        "Word 3",
+        "Recording 3",
+        "Word 3 IPA",
+        "Word 3 English",
+        "Compare Word 2 to Word 3? (y = yes, leave blank = no)"
+    ],
+    "cardTemplates": [
+        "Card 1",
+        "Card 2",
+        "Card 3",
+        "Card 4",
+        "Card 5",
+        "Card 6"
+    ]
+}

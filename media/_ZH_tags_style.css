@@ -1,0 +1,32 @@
+.tags-container {
+    /*margin-bottom: 0.5em;*/
+    overflow: hidden; /* Hide the overflowing content */
+}
+
+.tags-container .tag {
+    background-color: var(--tag-background);
+    border-radius: var(--card-border-radius);
+    color: var(--tag-foreground);
+    font-family: var(--font-family-normal);
+    font-size: var(--font-size-tags);
+    text-align: center;
+    padding: 0.1em 0.3em;
+    margin-right: 0.5em;
+    float: center; /* Float the tags left to arrange them horizontally */
+    opacity: 0; /* Initially hide the tags */
+    transition: opacity 0.3s ease; /* Add a transition effect for opacity */
+}
+
+.tags-container:hover .tag {
+    opacity: 1; /* Show the tags on hover */
+}
+
+.tag:hover {
+    background-color: var(--tag-background-bright);
+    color: var(--text-normal-color);
+}
+
+.front-container {
+    padding: var(--field-padding);
+    text-align: center;
+}

@@ -1,0 +1,15 @@
+{
+    "modelName": "FormatJL-ReversedCard",
+    "inOrderFields": [
+        "Book-Chapter",
+        "Words",
+        "Phonetics",
+        "Translation",
+        "Notes",
+        "Sound"
+    ],
+    "cardTemplates": [
+        "TH-ENG",
+        "ENG-Thai"
+    ]
+}

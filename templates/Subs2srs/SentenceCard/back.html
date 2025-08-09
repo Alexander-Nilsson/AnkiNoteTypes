@@ -1,0 +1,68 @@
+<div class="prettify-flashcard">
+<div class="tags-container">
+  <div class="tag"><div class="prettify-tags zh">{{Tags}}</div></div>
+</div>
+
+{{#am-study-morphs}}
+  <div class="prettify-field front">{{am-study-morphs}}</div>
+  <div class="prettify-field front-sentence" style="margin: auto; color: grey;">
+    {{edit:Expression}}
+  </div>
+{{/am-study-morphs}}
+
+{{^am-study-morphs}}
+  <div class="prettify-field front-sentence">{{edit:Expression}}</div>
+{{/am-study-morphs}}
+
+    <div id="answer"><hr /></div>
+    <div class="back-container">
+      <div class="image-container"> {{Snapshot}}{{edit:Pic (focus morph)}}</div>
+
+{{#- Definition (focusmorph)}}
+      <div class="ZH_Definition">{{edit:- Definition (focusmorph)}}</div>
+      <div style=" margin: 1em; font-size: 12px; color: lightblue">
+        {{edit:hint:English}}
+      </div>
+{{/- Definition (focusmorph)}}
+
+{{^- Definition (focusmorph)}}
+      <div style="margin: 1em; font-size: 12px; color: lightblue">
+        {{edit:English}}
+      </div>
+{{/- Definition (focusmorph)}}
+
+      <div style="text-align: center">{{Audio}}{{Word Audio}}</div>
+
+
+    </div>
+  </div>
+</div>
+
+<script>
+    // Split hierarchical tags
+    var tagsContainerEl = document.querySelectorAll(".prettify-tags > *");
+    if (tagsContainerEl.length > 0) {
+      var tags = [];
+      tagsContainerEl.forEach((tagEl) => {
+        tagEl.classList.add("prettify-tag");
+        tags.push(tagEl.innerHTML);
+        tags.forEach((tag) => {
+          var childTag = tag.split("::").filter(Boolean);
+          tagEl.innerHTML = childTag[childTag.length - 1].trim();
+        });
+      });
+    } else {
+      tagsContainerEl = document.querySelector(".prettify-tags");
+      var tags = tagsContainerEl.innerHTML.split(" ").filter(Boolean);
+      var html = "";
+      tags.forEach((tag) => {
+        var childTag = tag.split("::").filter(Boolean);
+        html +=
+          "<span class='prettify-tag'>" +
+          childTag[childTag.length - 1] +
+          "</span>";
+      });
+      tagsContainerEl.innerHTML = html;
+    }
+  </script>
+

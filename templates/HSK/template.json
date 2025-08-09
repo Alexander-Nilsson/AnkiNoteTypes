@@ -1,0 +1,32 @@
+{
+    "modelName": "HSK",
+    "inOrderFields": [
+        "Key",
+        "Simplified",
+        "ZH Definition",
+        "Pinyin.1",
+        "Pinyin.2",
+        "Hint/definition [Front]",
+        "Meaning",
+        "Part of speech",
+        "Audio",
+        "Homophone",
+        "Homograph",
+        "SentenceSimplified",
+        "SentenceSimplifiedCloze",
+        "SentencePinyin.1",
+        "SentencePinyin.2",
+        "SentenceMeaning",
+        "SentenceAudio",
+        "SentenceImage",
+        "Components",
+        "IPA",
+        "Classifier",
+        "ClassifierPinyin",
+        "MeaningCEDICT"
+    ],
+    "cardTemplates": [
+        "Vocabulary",
+        "Kort 2"
+    ]
+}

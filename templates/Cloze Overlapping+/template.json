@@ -1,0 +1,27 @@
+{
+    "modelName": "Cloze Overlapping+",
+    "inOrderFields": [
+        "Text",
+        "Overlapping",
+        "Subject Clozes",
+        "Summary 1",
+        "Back Extra",
+        "Summary 2",
+        "Back Extra 2",
+        "Summary 3",
+        "Back Extra 3",
+        "Summary 4",
+        "Back Extra 4",
+        "Summary 5",
+        "Back Extra 5",
+        "Summary 6",
+        "Back Extra 6",
+        "Summary 7",
+        "Back Extra 7",
+        "Summary 8",
+        "Back Extra 8"
+    ],
+    "cardTemplates": [
+        "Cloze"
+    ]
+}

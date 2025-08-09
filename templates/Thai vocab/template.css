@@ -1,0 +1,19 @@
+@import url("_Prettify_Nord.css");
+
+@font-face {
+  font-family: 'handwriting';
+  src: url("_Sriracha-Regular.ttf");
+}
+
+@font-face { 
+font-family: 'looped'; 
+src: url('_Sarabun-Regular.ttf');
+}
+
+#_NotoSansThai just remove looped
+
+.thai {
+ font-family: Noto Sans Thai ;
+ font-size: 30px;
+
+}

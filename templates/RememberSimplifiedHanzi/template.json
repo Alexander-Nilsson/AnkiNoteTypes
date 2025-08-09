@@ -1,0 +1,20 @@
+{
+    "modelName": "RememberSimplifiedHanzi",
+    "inOrderFields": [
+        "Hanzi",
+        "Keyword",
+        "Pinyin",
+        "Sound",
+        "Front (Picture)",
+        "Story",
+        "- Extra Info (Pronunciation, personal connections, conjugations, etc)",
+        "HeisigNumber",
+        "ComponentsSearch",
+        "StrockeCount",
+        "Actual Sort Order"
+    ],
+    "cardTemplates": [
+        "ZH->keyword",
+        "Keyword-> Character"
+    ]
+}

@@ -1,0 +1,55 @@
+<i>Do you hear</i><br><br>
+<div class=container>
+<div class=box id="secondBox">{{Word 1}}<br>
+<span class=ipa>[{{Word 1 IPA}}]</span>
+<span class=translation>{{Word 1 English}}</span>
+</div>
+
+<div class=or><i> or </i></div>
+
+<div class=box id="correctBox">{{Word 2}}<br>
+<span class=ipa>[{{Word 2 IPA}}]</span>
+<span class=translation>{{Word 2 English}}</span>
+</div>
+</div>
+
+
+{{Recording 2}}
+{{Recording 1}}
+
+<br>
+
+<div  style="display:grid; justify-content:center">
+<a href="#" onclick="toggleImage()">Show tones</a>
+<img id="toneImage" src="_Thai_Tones_Pronounciation.jpg" alt="Thai Tones Pronunciation" style="display: none;">
+</div>
+
+<script>
+function highlightBoxes() {
+    let first = document.getElementById('correctBox');
+    let second = document.getElementById('secondBox');
+    
+    first.classList.add('highlight');
+    setTimeout(function() {
+        first.classList.remove('highlight');
+        second.classList.add('highlight');
+        setTimeout(function() {
+            second.classList.remove('highlight');
+        }, 1000);
+    }, 1000);
+}
+highlightBoxes();
+</script>
+
+
+<script>
+  // JavaScript function to toggle the image visibility
+  function toggleImage() {
+    var image = document.getElementById('toneImage');
+    if (image.style.display === 'none') {
+      image.style.display = 'block';
+    } else {
+      image.style.display = 'none';
+    }
+  }
+</script>

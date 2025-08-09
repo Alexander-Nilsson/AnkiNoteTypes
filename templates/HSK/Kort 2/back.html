@@ -1,0 +1,79 @@
+<div class="prettify-flashcard">
+<div class="tags-container">
+  <div class="tag"><div class="prettify-tags">{{Tags}}</div></div>
+</div>
+ 
+<div class="front">{{SentenceSimplified}}</div>
+<div style='font-family: var(--chinese-font); color: IndianRed;'>{{#Hint/definition [Front]}}{{Hint/definition [Front]}}</br>
+
+
+<div id="target"></div> {{/Hint/definition [Front]}} {{hint::Meaning}}</div> 
+<div style='font-family: Times New Roman; font-size: 12px; color: orange;'></div> 
+<div style='font-family: Arial; font-size: 12px;display:flex; justify-content: center;'>{{SentenceImage}}</div>
+
+
+<div style='font-family: var(--chinese-font); font-size: 20px;'></div>
+
+<div style='font-family: Arial; font-size: 20px;'>{{hint:edit:}}</div>
+
+<div style='font-family: Arial; font-size: 12px;text-align: center;'>{{hint:edit:MeaningCEDICT}}</div>
+
+{{SentenceAudio}}
+{{Audio}}<br />
+
+{{hint:SentenceMeaning}}<br />
+</div>
+
+
+
+<script type="text/javascript">
+	var characters = "{{Simplified}}".split("")
+	var js = document.createElement("script");
+	js.type = "text/javascript";
+	js.src = "https://cdn.jsdelivr.net/npm/hanzi-writer@2.2/dist/hanzi-writer.min.js";
+	js.onload = function() {
+		for (x of characters) {
+			var writer = HanziWriter.create('target', x, {
+				width: 150,
+				height: 150,
+				padding: 5,   
+				showOutline: true,
+				strokeAnimationSpeed: 1, 
+				delayBetweenStrokes: 150, // milliseconds
+				radicalColor: '#337ab7' // blue
+			});
+			writer.loopCharacterAnimation();
+		};
+	};
+	document.body.appendChild(js);
+</script>
+
+
+<!-- Prettify Split hierarchical tags -->
+<script>
+  // Split hierarchical tags
+  var tagsContainerEl = document.querySelectorAll('.prettify-tags > *')
+  if (tagsContainerEl.length > 0) {
+    var tags = []
+    tagsContainerEl.forEach((tagEl) => {
+      tagEl.classList.add('prettify-tag')
+      tags.push(tagEl.innerHTML)
+      tags.forEach((tag) => {
+        var childTag = tag.split('::').filter(Boolean)
+        tagEl.innerHTML = childTag[childTag.length - 1].trim()
+      })
+    })
+  } else {
+    tagsContainerEl = document.querySelector('.prettify-tags')
+    var tags = tagsContainerEl.innerHTML.split(' ').filter(Boolean)
+    var html = ''
+    tags.forEach((tag) => {
+      var childTag = tag.split('::').filter(Boolean)
+      html +=
+        "<span class='prettify-tag'>" +
+        childTag[childTag.length - 1] +
+        '</span>'
+    })
+    tagsContainerEl.innerHTML = html
+  }
+</script>

@@ -1,0 +1,16 @@
+{
+    "modelName": "Thai vocab",
+    "inOrderFields": [
+        "Thai",
+        "Eng",
+        "Audio",
+        "Transcription",
+        "Mnemonic",
+        "reading (y=yes)"
+    ],
+    "cardTemplates": [
+        "TH-ENG",
+        "ENG-TH",
+        "Pronounciation/reading Thai"
+    ]
+}

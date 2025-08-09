@@ -1,0 +1,109 @@
+#image-occlusion-canvas {
+    --inactive-shape-color: #ffeba2;
+    --active-shape-color: #ff8e8e;
+    --inactive-shape-border: 1px #212121;
+    --active-shape-border: 1px #212121;
+}
+#image-occlusion-container {
+    max-width: 1000px;
+}
+.card {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 20px;
+  margin: 20px;
+  text-align: center;
+  color: white;
+  line-height: 1.6;
+
+  background-color: #2c2c2c;
+}
+
+a {
+  color: #b8dcff;
+}
+
+:not(#image-occlusion-container) img {
+  max-width: min(800px, 100%);
+}
+#image-occlusion-container img {
+  max-width: min(1000px, 100%) !important;
+}
+iframe {
+  max-width: min(800px, 100%);
+}
+
+/* NOT CLOZE HIGHLIGHT COLORS */
+
+:not(b, u) > i:hover { filter: brightness(120%) saturate(200%) drop-shadow(0px 2px 1px black) !important;}
+:not(u, i) > b:hover { filter: brightness(120%) saturate(170%) drop-shadow(0px 2px 1px black);}
+:not(b, i) > u:hover { filter: brightness(120%) saturate(120%) drop-shadow(0px 2px 1px black);}
+
+
+b { color: Plum; }
+u { color: MediumTurquoise; }
+i  { color: Indianred; }
+b i { color: #ad74ad; }
+b u { color: #d971d9; }
+i b { color: #ff8ab4; }
+i u { color: PaleVioletRed; }
+u b { color: PaleTurquoise; }
+u i { color: DarkCyan; }
+
+
+
+
+/* TAGS STYLING THAT I "BORROWED" FROM MILEDOWN */
+
+/* TAGS ON/OFF DESKTOP & MOBILE*/
+	#tags-container { display: block; } /* ‘none’ or ‘block’ */
+ .mobile #tags-container { display: block; } /* ‘none’ or ‘block’ */
+/* MOVE TAGS UP FOR 'NO-DISTRACTIONS' ADD-ON */
+ #tags-container{ padding-bottom: 0px; } /* 0 normal, 55 to move up */
+/*BACKGROUND COLOR*/
+	#tags-container { background-color: transparent; }
+/* Container To Fix Tags At Bottom Of Screen */
+#tags-container{
+position: fixed;
+bottom: .5px;
+width: 100%;
+line-height: 1rem;
+margin-left: -15px;
+}
+.mobile #tags-container{
+bottom: -20px;
+}
+/* Clickable Tags (need to download the add-on) */
+kbd {
+display: inline-block;
+letter-spacing: .1px;
+font-weight: bold;
+font-size: 10px !important;
+text-shadow: none !important;
+padding: 0.05rem 0.1rem !important;
+margin: 1px 3px !important;
+border-radius: 4px;
+border-width: 1.5px !important;
+border-style: solid;
+background-color: transparent !important;
+box-shadow: none !important;
+opacity: 0.5;
+vertical-align: middle !important;
+line-height: auto!important;
+height: auto!important;
+}
+/* Tag Becomes More Visible On Hover */
+kbd:hover { opacity: 1; transition: opacity 0.2s ease; }
+/* Tag Colors */
+kbd:nth-of-type(1n+0) { border-color: #F44336; color: #F44336!important; }
+kbd:nth-of-type(2n+0) { border-color: #9C27B0; color: #9C27B0!important; }
+kbd:nth-of-type(3n+0) { border-color: #3F51B5; color: #3F51B5!important; }
+kbd:nth-of-type(4n+0) { border-color: #03A9F4; color: #03A9F4!important; }
+kbd:nth-of-type(5n+0) { border-color: #009688; color: #009688!important; }
+kbd:nth-of-type(6n+0) { border-color: #C0CA33; color: #C0CA33!important; }
+kbd:nth-of-type(7n+0) { border-color: #FF9800; color: #FF9800!important;}
+kbd:nth-of-type(8n+0) { border-color: #FF5722; color: #FF5722!important; }
+kbd:nth-of-type(9n+0) { border-color: #9E9E9E; color: #9E9E9E!important; }
+kbd:nth-of-type(10n+0) { border-color: #607D8B; color: #607D8B!important; }
+/* Tag Mobile Adjustments */
+.mobile kbd { opacity: .9; margin: 1px !important; display: inline-block; font-size: 10px !important; }
+.mobile #tags-container {line-height:0.6rem; margin-left: 0px; }

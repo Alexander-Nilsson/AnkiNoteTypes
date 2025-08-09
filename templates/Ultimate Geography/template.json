@@ -1,0 +1,20 @@
+{
+    "modelName": "Ultimate Geography",
+    "inOrderFields": [
+        "Country",
+        "Country info",
+        "Capital",
+        "Capital info",
+        "Capital hint",
+        "Flag",
+        "Flag similarity",
+        "Map",
+        "Mnemonic"
+    ],
+    "cardTemplates": [
+        "Country - Capital",
+        "Capital - Country",
+        "Flag - Country",
+        "Map - Country"
+    ]
+}

@@ -1,0 +1,49 @@
+<div class="prettify-flashcard">	 
+  <div class="front-container">
+    <div class="tags-container">
+      {{Tags}}
+			 {{#Book-Chapter}}{{Book-Chapter}}{{/Book-Chapter}} 
+    </div>
+
+<div class="prettify-field">
+<div class=thai>{{Words}}{{Sound}} </div><br>
+<div class=phonetics>{{Phonetics}} </div>
+</div>
+
+<hr>
+<div class="prettify-field">
+
+{{Translation}}
+
+
+
+  <!--  SCRIPT FOR SPLITTING TAGS -->
+  <script>
+    /* SPLIT HIERARCHICAL TAGS */
+    var tagEl = document.querySelector(".tags-container");
+    if (tagEl) {
+      var tags = tagEl.innerHTML.split(" ");
+      var html = "";
+      tags.forEach(function (tag) {
+        if (tag != false) {
+          if (tag.includes("::")) {
+            var topleveltag = tag.substring(0, tag.indexOf("::"));
+            var bottomleveltag = tag.substring(tag.lastIndexOf("::") + 2);
+          } else {
+            var bottomleveltag = tag;
+          }
+          var newTag =
+            '<span class="tag ' +
+            topleveltag +
+            " " +
+            bottomleveltag +
+            '">' +
+            bottomleveltag +
+            "</span>";
+          html += newTag;
+        }
+      });
+      tagEl.innerHTML = html;
+    }
+  </script>
+</div>

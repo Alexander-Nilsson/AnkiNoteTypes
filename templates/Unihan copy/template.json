@@ -1,0 +1,38 @@
+{
+    "modelName": "Unihan copy",
+    "inOrderFields": [
+        "UTF8",
+        "Han",
+        "MemoryTown",
+        "Scentence",
+        "Pic",
+        "Sound Scentence",
+        "WenlinExplanation",
+        "WenlinTopLine",
+        "WenlinTopLineHide",
+        "kDefinition",
+        "kMandarin",
+        "kHanyuPinyin",
+        "cvSimplifiedVariant",
+        "kTotalStrokes",
+        "kFrequency",
+        "kGradeLevel",
+        "kPhonetic",
+        "freqSimp-InformativeTexts-JunDa",
+        "freqSimp-imaginativeTexts-JunDa",
+        "kSimplifiedVariant",
+        "kMandarin-Audio",
+        "HSK-level",
+        "HSK-frequency",
+        "NPCR-c",
+        "NPCR-frequency",
+        "RadicalsSimplified",
+        "IPA",
+        "MeaningCEDICT",
+        "IsHSKVoc",
+        "HSKHint"
+    ],
+    "cardTemplates": [
+        "Writing"
+    ]
+}

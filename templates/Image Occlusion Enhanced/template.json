@@ -1,0 +1,19 @@
+{
+    "modelName": "Image Occlusion Enhanced",
+    "inOrderFields": [
+        "ID (hidden)",
+        "Header",
+        "Image",
+        "Question Mask",
+        "Footer",
+        "Remarks",
+        "Sources",
+        "Extra 1",
+        "Extra 2",
+        "Answer Mask",
+        "Original Mask"
+    ],
+    "cardTemplates": [
+        "IO Card"
+    ]
+}

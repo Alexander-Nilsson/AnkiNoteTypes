@@ -1,0 +1,17 @@
+{
+    "modelName": "Thai Vowels",
+    "inOrderFields": [
+        "Number",
+        "Thai word",
+        "Thai transliteration t2e",
+        "Thai transliteration IPA",
+        "Vowel length",
+        "Syllable type",
+        "English meaning",
+        "Thai audio",
+        "Vowel type"
+    ],
+    "cardTemplates": [
+        "Card 1"
+    ]
+}

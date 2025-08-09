@@ -1,0 +1,254 @@
+/* importing font */
+@font-face {
+  font-family: "Simsun";
+  src: url("_SIMSUN.ttf") format("truetype");
+}
+@font-face {
+  font-family: "AtkinsonHyperlegibleNext";
+  src: url("_AtkinsonHyperlegibleNext-VariableFont_wght.ttf") format("truetype");
+}
+/* -------------------------------------------------- PREFERENCES */
+:root {
+  --card-max-width: min(80%, 1000px);
+  --card-text-align: left;
+  --font-size-regular: 16px;
+  --font-size-small: 14px;
+  --font-size-tags: 18px;
+  --font-family-regular: "AtkinsonHyperlegibleNext";
+  --font-family-tags: "AtkinsonHyperlegibleNext","Rubik", -apple-system, sytem-ui, BlinkMacSystemFont,
+    Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* -------------------------------------------------- COLORS */
+.card.night_mode {
+  /* Dark theme */
+  background-color: #242933;
+  --text-fg: #e7e9f0;
+  --text-fg-faint: #d8dee9;
+  --text-bg-selected: #3b4252;
+  --card-bg: #2e3440;
+  --card-border: transparent;
+  --card-box-shadow: #0f111540;
+  --divider: #4c566a;
+  --tag-fg: #d8dee9;
+  --tag-bg: transparent;
+  --tag-fg-active: #8fbcbb;
+  --tag-bg-active: transparent;
+  --tag-border: #4c566a;
+  --tag-border-active: #8fbcbb;
+  --cloze-fg: #88c0d0;
+  --cloze-bg: transparent;
+  --link-fg: #81a1c1;
+  --link-bg: transparent;
+  --link-fg-active: #8fbcbb;
+  --link-bg-active: #434c5e;
+  --bold-fg: #bf616a;
+  --italic-fg: #ebcb8b;
+  --bold-italic-fg: #d08770;
+  --underline-fg: #a3be8c;
+}
+
+/* -------------------------------------------------- BACKGROUND */
+.card {
+  cursor: default;
+  padding: 2em 0;
+  max-height: 60%;
+  
+}
+
+html:not(.mobile) .card {
+  padding: 0.5em;
+}
+.card::-webkit-scrollbar {
+  display: none;
+}
+
+/* -------------------------------------------------- FLASHCARD */
+.prettify-flashcard {
+  background-color: var(--card-bg);
+  border-radius: 0.5em;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-box-shadow) 0px 4px 6px;
+  color: var(--text-fg);
+  font-family: var(--font-family-regular);
+  font-size: var(--font-size-regular);
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: var(--card-max-width);
+  text-align: var(--card-text-align);
+  word-wrap: break-word;
+}
+.prettify-flashcard ::selection {
+  background-color: var(--text-bg-selected);
+}
+
+/* -------------------------------------------------- FIELDS */
+.prettify-field {
+  margin: 2em;
+}
+.mobile .prettify-field {
+  margin: 1em;
+  margin-top: auto;
+}
+
+.prettify-field--back {
+  color: var(--text-fg-faint);
+  font-size: var(--font-size-small);
+}
+
+/* -------------------------------------------------- CLOZE */
+.cloze {
+  background-color: var(--cloze-bg);
+  color: var(--cloze-fg);
+}
+
+/* -------------------------------------------------- TAGS */
+.prettify-tags {
+  margin: 1em;
+  display: flex;
+  flex-flow: row wrap;
+  font-size: var(--font-size-tags);
+}
+
+.mobile .prettify-tags {
+  margin: 1em;
+}
+
+/* Dont include tags on mobile for Zh */
+.mobile .prettify-tags .zh {
+  display: none;
+}
+
+.prettify-tag {
+  all: initial;
+  background-color: var(--tag-bg);
+  border-radius: 0.25em;
+  border: 1px solid var(--tag-border);
+  color: var(--tag-fg);
+  display: inline;
+  font-size: var(--font-size-tags);
+  font-family: var(--font-family-tags);
+  font-style: italic;
+  margin: 0 0.5em 0.5em 0;
+  padding: 0.25em;
+  transition: all 0.25s;
+  word-break: break-word;
+}
+.prettify-tag:hover {
+  background-color: var(--tag-bg-active);
+  border: 1px solid var(--tag-border-active);
+  color: var(--tag-fg-active);
+  cursor: pointer;
+}
+
+
+/* -------------------------------------------------- DIVIDER */
+.prettify-divider {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--divider);
+  margin: 1em;
+  padding: 0;
+}
+
+hr {
+    background-color: transparent;
+    border: none;
+    border-top: 1px dashed hsla(0, 0%, 100%, 0.2);
+}
+
+.prettify-divider--answer {
+  border-bottom: 1px solid var(--divider);
+}
+
+/* -------------------------------------------------- IMAGES */
+img {
+  border-radius: 0.25em; /*Rounds the corners of the image slightly. */
+  /*display: block;*/
+  /*display: flex;*/
+  /*margin: 1em auto;  TODO fix this */
+  /*max-width: 50% !important;*/
+  height:250px;
+  max-width: 250px;
+  max-height: 150px;
+  transition: max-width 0.25s 0.1s, opacity 0.25s 0.1s, filter 0.1s,
+    transform 0s;
+}
+
+img:hover,
+img:active {
+  max-width: 100% !important; /* Adjust this value as needed */
+  max-height: 150vh;
+}
+
+/*This hides any <br> tag that immediately follows an image*/
+img + br {
+  display: none;
+}
+
+/* -------------------------------------------------- HYPERLINKS */
+a,
+a:visited {
+  text-decoration: none;
+  color: var(--link-fg);
+  border-radius: 0.25em;
+  padding: 0 0.1em;
+  transition: all 0.1s;
+}
+a:hover,
+a:active {
+  color: var(--link-fg-active);
+  background-color: var(--link-bg-active);
+}
+
+/* -------------------------------------------------- FORMATTING */
+b,
+strong {
+  color: var(--bold-fg);
+}
+
+i,
+em {
+  color: var(--italic-fg);
+}
+
+b > i,
+i > b {
+  color: var(--bold-italic-fg);
+}
+
+u {
+  color: var(--underline-fg);
+}
+
+/* -------------------------------------------------- CUSTOM FONTS */
+@font-face {
+  font-family: Rubik;
+  src: local("Rubik-Regular"), url("_Rubik-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: normal;
+}
+@font-face {
+  font-family: Rubik;
+  src: local("Rubik-Bold"), url("_Rubik-Bold.woff2") format("wofff2");
+  font-style: normal;
+  font-weight: bold;
+}
+@font-face {
+  font-family: Rubik;
+  src: local("Rubik-Italic"), url("_Rubik-Italic.woff2") format("wofff2");
+  font-style: italic;
+  font-weight: normal;
+}
+@font-face {
+  font-family: Rubik;
+  src: local("Rubik-BoldItalic"),
+    url("_Rubik-BoldItalic.woff2") format("wofff2");
+  font-style: italic;
+  font-weight: bold;
+}
+/* -------------------------------------------------- END OF THEME */
+
+.math {
+  max-width: fit-content;
+}

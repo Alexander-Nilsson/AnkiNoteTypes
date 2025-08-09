@@ -1,0 +1,26 @@
+{
+    "modelName": "ZH_Mining",
+    "inOrderFields": [
+        "Expression",
+        "ExpressionPinyin",
+        "ExpressionAudio",
+        "MainDefinition",
+        "Prefix",
+        "Suffix",
+        "Sentence",
+        "SentencePinyin",
+        "SentenceAudio",
+        "FullDefinition",
+        "Image",
+        "Translation",
+        "Frequency",
+        "FreqSort",
+        "MiscInfo",
+        "ExtraField",
+        "*IsSentenceCard"
+    ],
+    "cardTemplates": [
+        "Hanzi",
+        "Pinyin"
+    ]
+}

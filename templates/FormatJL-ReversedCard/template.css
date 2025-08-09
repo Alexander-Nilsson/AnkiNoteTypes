@@ -1,0 +1,28 @@
+@import url("_Prettify_Nord.css");
+@import url("_ZH_tags_style.css");
+
+
+.thai{ 
+ font-family: arial;
+ font-size: 28px;
+ text-align:center;
+}
+
+.phonetics{ 
+ font-family: arial;
+ font-size: 22px;
+ text-align:center;
+}
+
+.translation{ 
+ font-family: arial;
+ font-size: 22px;
+ text-align: center;
+}
+
+.son{ 
+ font-family: arial;
+ font-style: italic;
+ font-size: 12px;
+ text-align: left;
+}

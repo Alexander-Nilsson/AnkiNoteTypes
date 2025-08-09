@@ -1,0 +1,16 @@
+{
+    "modelName": "Chinese Grammar Wiki",
+    "inOrderFields": [
+        "中文",
+        "Pinyin",
+        "English",
+        "Notes",
+        "Example Type",
+        "Article Title",
+        "Grammar Construct",
+        "Source URL"
+    ],
+    "cardTemplates": [
+        "Translation"
+    ]
+}

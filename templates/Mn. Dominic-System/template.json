@@ -1,0 +1,26 @@
+{
+    "modelName": "Mn. Dominic-System",
+    "inOrderFields": [
+        "Nr",
+        "Letters",
+        "Person",
+        "Pic Person",
+        "Action",
+        "Pic Action",
+        "Object",
+        "Pic Object",
+        "Personal connection",
+        "Card Representation",
+        "Pic Card"
+    ],
+    "cardTemplates": [
+        "PAO",
+        "Person - Nr.",
+        "Action - Nr.",
+        "Person - Card",
+        "Card - PAO",
+        "Action - Card",
+        "Object - Nr.",
+        "Object - Card"
+    ]
+}

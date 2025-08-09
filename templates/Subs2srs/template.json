@@ -1,0 +1,27 @@
+{
+    "modelName": "Subs2srs",
+    "inOrderFields": [
+        "Expression",
+        "Snapshot",
+        "Pic (focus morph)",
+        "- Definition (focusmorph)",
+        "FocusMorph",
+        "Audio",
+        "Word Audio",
+        "English",
+        "Meaning",
+        "Traditional",
+        "Id",
+        "am-study-morphs",
+        "am-unknown-morphs",
+        "am-unknown-morphs-count",
+        "am-highlighted",
+        "Examples",
+        "Pinyin",
+        "old_i+1_(y=yes)"
+    ],
+    "cardTemplates": [
+        "SentenceCard",
+        "VocabCard"
+    ]
+}

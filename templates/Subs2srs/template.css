@@ -1,0 +1,103 @@
+@import url("_Prettify_Nord.css");
+@import url("_ZH_tags_style.css");
+
+/* importing font 
+@font-face {
+  font-family: "Simsun";
+  src: url("_SIMSUN.ttf") format("truetype");
+}
+*/
+
+.front-sentence {
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: 8px;
+ font-family: Simsun; /*'Noto Serif CJK TC ExtraLight';*/
+ font-size: calc(1.5vw + 20px);
+ //color:grey;
+ //margin: auto;
+ justify-content: center;
+ margin: 2px 40px; /* Minimal vertical spacing */
+
+}
+
+.front {
+	font-family: Simsun; /*'Noto Serif CJK TC ExtraLight';*/
+	font-size: 46px;
+	margin: auto;
+    text-align: center;
+}
+
+.ZH_Definition {
+	 font-size: 16px;
+	 color:gray;
+	 margin: 1em;
+}
+
+.expression-row {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Adjusts the space between text and audio button */
+  margin: 2px 0; /* Minimal vertical spacing */
+  justify-content: center;
+}
+
+.expression-text {
+ text-align: center;
+ font-size: calc(1.5vw + 20px);
+ font-family: simsun;
+
+}
+
+.expression-audio .replay-button {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0;
+  padding: 0;
+}
+
+.expression-audio .replay-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* New CSS for pinyin hover effect */
+.expression-text ruby rt,
+.prettify-field ruby rt {
+  opacity: 0;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.expression-text ruby:hover rt,
+.prettify-field ruby:hover rt {
+  opacity: 1;
+}
+
+
+
+/* ----------------------IMAGES---------------------- */
+.image-container {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  flex-wrap: nowrap;       /* Prevents wrapping */
+  gap: 10px;               /* Optional: space between images */
+	margin: 1em;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* --------------------END OF CSS-------------------- */
+/*Start of style added by resize image add-on. Don't edit directly or the edition will be lost. Edit via the add-on configuration */
+.mobile .card img {height:unset  !important; width:unset  !important;}
+/*End of style added by resize image add-on*/
+
+

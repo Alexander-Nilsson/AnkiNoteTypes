@@ -1,0 +1,16 @@
+{
+    "modelName": "Fanti_hanzi_card",
+    "inOrderFields": [
+        "fanti_hanzi",
+        "jianti_hanzi",
+        "pinyin",
+        "meaning",
+        "empty=recognize_char",
+        "bishun",
+        "Notes"
+    ],
+    "cardTemplates": [
+        "Recognize_Char",
+        "Write_Char"
+    ]
+}

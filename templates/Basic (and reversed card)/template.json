@@ -1,0 +1,13 @@
+{
+    "modelName": "Basic (and reversed card)",
+    "inOrderFields": [
+        "Front",
+        "Back",
+        "Picture",
+        "Source"
+    ],
+    "cardTemplates": [
+        "Card 1",
+        "Card 2"
+    ]
+}

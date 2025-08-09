@@ -1,0 +1,11 @@
+{
+    "modelName": "Cloze",
+    "inOrderFields": [
+        "Text",
+        "Extra",
+        "Scource"
+    ],
+    "cardTemplates": [
+        "Card 1"
+    ]
+}

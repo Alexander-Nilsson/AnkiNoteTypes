@@ -1,0 +1,162 @@
+<div class="prettify-flashcard">
+<div class="tags-container">
+  <div class="tag"><div class="prettify-tags">{{Tags}}</div></div>
+</div>
+<div class="prettify-field">
+Mnemonic:
+  <div id="mnemonic">
+  	{{My Thai alphabet - English name}}
+  </div>
+		{{MTA - image}}
+
+
+</div>
+
+<hr id=answer>
+
+<div class="prettify-field--front">
+  {{Thai symbol}}
+</div>
+
+
+<!-- Where we'll display which rule matched -->
+<div>
+  <button id="show-rules-btn">Show Rules and Phonetic</button>
+  <div id="mnemonic-rules" style="display: none;">Rules will appear here</div>
+  <div id="phonetic" style="display: none;"> => {{phonetic}}</div>
+</div>
+
+<!-----------------SCRIPTS --------------------------->
+<script>
+  (function() {
+    var mnemonicEl = document.getElementById("mnemonic");
+
+    var mnUpper = mnemonic.textContent.trim().toUpperCase();
+
+    // Initialize the mnemonic rules element
+    var mnemonicRulesEl = document.getElementById("mnemonic-rules");
+    mnemonicRulesEl.innerHTML = "<ul id='rules-list'></ul>";
+    var rulesListEl = document.getElementById("rules-list");
+
+    // Special cases
+    if (mnUpper.includes("UNGULATE")) {
+      mnemonicRulesEl.innerHTML = 
+        "<strong>Rule IV:</strong> 'Ungulate' => 'ng' in 'sing'.";
+      return;
+    } else if (mnUpper.includes("JACKKNIFE")) {
+      mnemonicRulesEl.innerHTML = 
+        "<strong>Rule V:</strong> 'Jackknife' => unaspirated 'ch' sound.";
+      return;
+    } else if (mnUpper.includes("ACE")) {
+      mnemonicRulesEl.innerHTML = 
+        "<strong>Rule VI:</strong> 'Ace' anchors a freestanding vowel (mid-class).";
+      return;
+    } else if (mnUpper.includes("GRAM")) {
+      debug("Step 6: Found 'GRAM' => Vowel Rule XI.");
+      mnemonicRulesEl.innerHTML =
+        "<strong>Vowel Rule XI:</strong> 'Gram' => /am/.";
+      return;
+    } else if (mnUpper.includes("GRIFFIN")) {
+      mnemonicRulesEl.innerHTML =
+        "<strong>Vowel Rule XII:</strong> 'Griffin' => /rɯ/ or /ri/.";
+      return;
+    } else if (mnUpper.includes("GRILL")) {
+      mnemonicRulesEl.innerHTML =
+        "<strong>Vowel Rule XIII:</strong> 'Grill' => /lɯ/.";
+      return;
+    }
+
+    // General rules
+    if (mnUpper.startsWith("GI")) {
+      var vowel = mnUpper.charAt(2); // Extract the character after "GI"
+      rulesListEl.innerHTML += `
+        <li><strong>Vowel Rule VIII</strong> Long vowels have names starting with 'Gl' followed by a vowel (${vowel}). 
+        <em>(Whether the vowel of the name is itself 'long' or 'short' is irrelevant)</em></li>
+        <li><strong>Vowel Rule IX</strong> The leading vowel of the name indicates the base pronunciation, as per the International Phonetic Alphabet.</li>
+      `;
+    } else if (mnUpper.startsWith("G")) {
+      if (mnUpper.includes("Y")) {
+      rulesListEl.innerHTML += `
+        <li><strong>Vowel Rule X:</strong> Leading 'y' => /ɯ/ (long (if followed by L) else short).</li>
+        <div>The vowel denoted by /ɯ/ does not exist in English, something like /u/ but without rounding the lips. The closest sound in English might be the "oo" in "good."</div>
+      `;
+      } else {
+        rulesListEl.innerHTML += `
+          <li><strong>Rule VII:</strong> Short Vowels starts with 'G'</li>
+          <li><strong>Rule IX:</strong> The leading vowel of the name indicates the base pronunciation, as per the International Phonetic Alphabet.</li>
+        `;
+      }
+    } else if (mnUpper.startsWith("S")) {
+      var nextChar = mnUpper.charAt(1);
+      if (["K","T","P"].includes(nextChar)) {
+        debug("Step 6: Matches 'S' + 'k'/'t'/'p' => Consonant Rule III.");
+        rulesListEl.innerHTML += `
+        <li><strong> Rule III:</strong> 'S' + 'k'/'t'/'p' is unaspirated.</li>
+        "Aspirated" means followed by a strong puff of breath, like in the sound of the p in 'spin'.
+        <li><strong> Rule II</strong> The first vowel of the word indicates the tone class: 'a' indicates 'black'/'mid' class, 'i' or 'e' indicate 'red'/'high' class, and 'o' or 'u' indicate 'blue'/'low' class.</li>
+        `;
+      } else {
+        rulesListEl.innerHTML += `
+          <li><strong> Rule VI:</strong> 'S' + vowel => 's' sound.</li>
+        `;
+      }
+    } else {
+      // Nothing matched
+      var firstVowel = mnUpper.match(/[AEIOU]/);
+      var toneClass = "";
+      if (firstVowel) {
+        switch (firstVowel[0]) {
+          case 'A':
+            toneClass = "<i>'a' indicates 'black'/'mid' class";
+            break;
+          case 'I':
+          case 'E':
+            toneClass = "<i>'i' or 'e' indicate 'red'/'high' class";
+            break;
+          case 'O':
+          case 'U':
+            toneClass = "<i>'o' or 'u' indicate 'blue'/'low' class";
+            break;
+        }
+      }
+      rulesListEl.innerHTML += `
+        <li><strong>Rule I:</strong> The first letter of the name indicates the sound of the consonant.</li>
+        <li><strong>Rule II:</strong> The first vowel of the word indicates the tone class: ${toneClass}.</li>
+      `;
+    }
+        // Show rules and phonetic on button click
+    document.getElementById("show-rules-btn").addEventListener("click", function() {
+      mnemonicRulesEl.style.display = "block";
+      document.getElementById("phonetic").style.display = "block";
+    });
+  })();
+</script>
+
+<!-- Prettify Split hierarchical tags -->
+<script>
+  // Split hierarchical tags
+  var tagsContainerEl = document.querySelectorAll('.prettify-tags > *')
+  if (tagsContainerEl.length > 0) {
+    var tags = []
+    tagsContainerEl.forEach((tagEl) => {
+      tagEl.classList.add('prettify-tag')
+      tags.push(tagEl.innerHTML)
+      tags.forEach((tag) => {
+        var childTag = tag.split('::').filter(Boolean)
+        tagEl.innerHTML = childTag[childTag.length - 1].trim()
+      })
+    })
+  } else {
+    tagsContainerEl = document.querySelector('.prettify-tags')
+    var tags = tagsContainerEl.innerHTML.split(' ').filter(Boolean)
+    var html = ''
+    tags.forEach((tag) => {
+      var childTag = tag.split('::').filter(Boolean)
+      html +=
+        "<span class='prettify-tag'>" +
+        childTag[childTag.length - 1] +
+        '</span>'
+    })
+    tagsContainerEl.innerHTML = html
+  }
+</script>

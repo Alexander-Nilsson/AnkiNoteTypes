@@ -1,0 +1,67 @@
+<div class="customCard cardBack">
+  <div class="targetWordContainerBack borderBottom">
+    <span class="targetWord">{{Word}}</span>
+    <span class="wordAudioButtonBack">{{word_audio}}</span>
+  </div>
+
+  <div class="section borderBottom">
+    <div class="header">example:</div>
+    <div class="indent">
+      <div class="exampleSentenceWrapper">
+        <span>"{{Example Sentence}}"</span>
+        <span>{{sentence_audio}}</span>
+      </div>
+      <div class="sentenceTranslation">{{hint:Sentence Translation}}</div>
+    </div>
+  </div>
+
+  <div class="section borderBottom">
+    <div class="header">definitions:</div>
+    <div class="indent">
+      <ul class="definitionsList">
+        {{#Definitions 1}}
+        <li>{{Definitions 1}}</li>
+        {{/Definitions 1}} {{#Definitions 2}}
+        <li>{{ Definitions 2}}</li>
+        {{/Definitions 2}}
+      </ul>
+    </div>
+  </div>
+
+  {{#image}}
+  <div class="image borderBottom">{{image}}</div>
+  {{/image}}
+
+  <div class="section borderBottom">
+    <div class="header">external references:</div>
+    <div class="linkButtonGroup">
+      <a
+        class="linkButton"
+        style="flex: 1"
+        href="https://www.deepl.com/translator#??/en/{{Example Sentence}}"
+      >
+        <img src="_deepl_icon.png" height="24" alt="Translator Icon" />
+        <span>Translator</span>
+      </a>
+      <a
+        class="linkButton"
+        href="https://chatgpt.com/g/g-dRLKjcaf8-dictionary-killer"
+      >
+        <img src="_chatgpt_icon.png" height="24" alt="Dictionary Icon" />
+        <span>Ask an AI Dictionary</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Refold Languages Inc.</span>
+    <a
+      class="linkButton"
+      id="tutorialButton"
+      href="https://refold.link/sentence-mining-tutorial"
+    >
+      <img src="_youtube_icon.png" height="19" alt="Tutorial Video Icon" />
+      <span>Tutorial</span>
+    </a>
+  </div>
+</div>

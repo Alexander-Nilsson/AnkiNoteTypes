@@ -1,0 +1,39 @@
+
+<div class="kard">
+    <div class="stripe"></div>
+    <div class="body-upper">
+        <div id="question" onClick="playAudio('question')"><i>{{Audio IPA 2}}{{Sound IPA 2}}</i></div>
+    </div>
+
+    <div class="body-lower">
+        <div class="notes">
+            <div id="answer" class="autoplay" onClick="playAudio('answer')">{{Numeral}}</div>
+        </div>
+    </div>
+</div>
+
+<div id="tags" style="display: none;">{{Tags}}</div>
+
+<script>
+	/* Set the primary color based on tag */
+    var tags = document.getElementById("tags").innerText.split(" ");
+    tags.forEach(function (tag) {
+        var split = tag.split("::");
+        if (split[0] == "Color") {
+            var r = document.querySelector(":root");
+            r.style.setProperty("--primary-color", split[1]);
+        }
+    });
+    /* Play audio when clicking the respective element */
+    function playAudio(fieldToPlay) {
+        var elem = document.querySelector("#" + fieldToPlay + " .soundLink, #" + fieldToPlay + " .replaybutton");
+        if (elem) {
+            elem.click();
+        }
+    }
+    /* Autoplay some elements */
+    var elem = document.querySelector(".autoplay .soundLink, .autoplay .replaybutton");
+    if (elem) {
+        elem.click();
+    }
+</script>

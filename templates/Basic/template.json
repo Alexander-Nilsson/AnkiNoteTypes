@@ -1,0 +1,12 @@
+{
+    "modelName": "Basic",
+    "inOrderFields": [
+        "Front",
+        "Back",
+        "Scource",
+        "Audio"
+    ],
+    "cardTemplates": [
+        "Card 1"
+    ]
+}

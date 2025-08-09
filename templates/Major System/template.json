@@ -1,0 +1,22 @@
+{
+    "modelName": "Major System",
+    "inOrderFields": [
+        "Numeral",
+        "Sound IPA 1",
+        "Sound IPA 2",
+        "Sound IPA 3",
+        "Sound IPA 4",
+        "Audio IPA 1",
+        "Audio IPA 2",
+        "Audio IPA 3",
+        "Audio IPA 4",
+        "Commonly associated letters",
+        "Mnemonics"
+    ],
+    "cardTemplates": [
+        "IPA 1",
+        "IPA 2",
+        "IPA 3",
+        "IPA 4"
+    ]
+}

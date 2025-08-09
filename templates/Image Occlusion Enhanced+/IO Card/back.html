@@ -1,0 +1,152 @@
+<div class="slidecontainer" style="text-align: center; margin-top: -20px">
+  <input type="range" min="0" max="1000" value="0" class="slider" id="myRange" style="height: 5px; opacity: 0.2; accent-color: white;"><br>
+{{#Image}}
+<div id="io-header">{{Header}}</div>
+<div id="io-wrapper">
+  <div id="io-overlay">{{Answer Mask}}</div>
+  <div id="io-original">{{Image}}</div>
+</div>
+{{#Footer}}<div id="io-footer">{{Footer}}</div>{{/Footer}}
+<button id="io-revl-btn" onclick="toggle();">Toggle Masks</button>
+<div id="io-extra-wrapper">
+  <div id="io-extra">
+    {{#Remarks}}
+      <div class="io-extra-entry">
+        <div class="io-field-descr">Remarks</div>{{Remarks}}
+      </div>
+    {{/Remarks}}
+    {{#Sources}}
+      <div class="io-extra-entry">
+        <div class="io-field-descr">Sources</div>{{Sources}}
+      </div>
+    {{/Sources}}
+    {{#Extra 1}}
+      <div class="io-extra-entry">
+        <div class="io-field-descr">Extra 1</div>{{Extra 1}}
+      </div>
+    {{/Extra 1}}
+    {{#Extra 2}}
+      <div class="io-extra-entry">
+        <div class="io-field-descr">Extra 2</div>{{Extra 2}}
+      </div>
+    {{/Extra 2}}
+  </div>
+</div>
+
+<script>
+// Toggle answer mask on clicking the image
+var toggle = function() {
+  var amask = document.getElementById('io-overlay');
+  if (amask.style.display === 'block' || amask.style.display === '')
+    amask.style.display = 'none';
+  else
+    amask.style.display = 'block'
+}
+
+// Prevent original image from loading before mask
+aFade = 50, qFade = 0;
+var mask = document.querySelector('#io-overlay>img');
+function loaded() {
+    var original = document.querySelector('#io-original');
+    original.style.visibility = "visible";
+}
+if (mask === null || mask.complete) {
+    loaded();
+} else {
+    mask.addEventListener('load', loaded);
+}
+</script>
+{{/Image}}
+<br><Br>
+
+
+
+
+
+
+
+<!-- to show tags -->
+
+{{#Tags}}
+   <div id="tags-container">{{clickable::Tags}}</div>
+   <script>
+       var tagContainer = document.getElementById("tags-container")
+       if (tagContainer.childElementCount == 0) {
+        var tagList= tagContainer.innerHTML.split(" ");
+        var kbdList = [];
+        var newTagContent = document.createElement("div");
+      
+        for (var i = 0; i < tagList.length;  i++) {
+         var newTag = document.createElement("kbd");
+         newTag.innerHTML = tagList[i];
+         newTagContent.append(newTag)
+        }
+        tagContainer.innerHTML = newTagContent.innerHTML;
+        tagContainer.style.cursor = "default";
+       }
+       if (tagContainer.innerHTML.indexOf(tagID) != -1) {
+       tagContainer.style.backgroundColor = "rgba(251,11,11,.15)";
+       }
+      
+       function showtags() {
+         var xx = document.getElementById("tags-container");
+      
+           if (xx.style.display
+       === "none") {
+           xx.style.display = "block";
+         } else {
+           xx.style.display =
+         "none";
+         }
+       }
+       document.addEventListener('keyup', function(e) {
+           if(e.key =="c"){
+            showtags();
+           }
+       });
+      
+      
+   </script>
+{{/Tags}}
+
+
+
+
+<!-- to show mathjax in AnkiWeb -->
+
+<script type="text/javascript">
+(function() {
+ if (window.MathJax != null) {
+   var card = document.querySelector('.card');
+   MathJax.Hub.Queue(['Typeset', MathJax.Hub, card]);
+   return;
+ }
+ var script = document.createElement('script');
+ script.type = 'text/javascript';
+ script.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML';
+ document.body.appendChild(script);
+})();
+</script>
+
+
+<script>
+var slider = document.getElementById("myRange");
+
+
+slider.oninput = function() {
+const newValue = 260 + (window.innerWidth - 300)*this.value/1000 + 'px';
+if (this.value == 0) {
+  document.querySelector('.card').style.maxWidth = "none";
+  document.querySelector('.card').style.textAlign = "center";
+  document.querySelector('.card').style.margin = "20px";
+
+
+} else {
+  document.querySelector('.card').style.maxWidth = newValue;
+  document.querySelector('.card').style.textAlign = "left";
+  document.querySelector('.card').style.margin = "20px auto";
+
+}
+
+}
+</script>

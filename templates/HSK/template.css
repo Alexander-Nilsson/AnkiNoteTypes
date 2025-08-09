@@ -1,0 +1,49 @@
+@import url("_Prettify_Nord.css");
+@import url("_ZH_tags_style.css");
+
+.mobile .prettify-tags {
+  display: none;
+}
+
+:root {
+  --chinese-font: Simsun;
+  --card-text-align: center;
+  --font-size-regular: 20px;
+	--font-family-regular: Simsun;
+}
+
+.div{
+	display:flex; 
+	justify-content: center; 
+}
+
+
+
+/* Base styles */
+body {
+  font-family: var(--chinese-font);
+  font-size: var(--font-size-regular);
+  text-align: var(--card-text-align);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card specific styles */
+.pinyin {
+  font-family: 'Charis SIL', var(--chinese-font);
+  font-size: 10px;
+  text-align: center;
+}
+
+.front {
+  font-size: 36px;
+}
+
+
+.hans {
+  font-size: 45px;
+}
+
+.english {
+  font-size: 12px;
+  font-family: var(--chinese-font);
+}

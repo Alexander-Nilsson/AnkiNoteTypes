@@ -1,0 +1,106 @@
+<div class="prettify-flashcard">
+  <div class="tags-container">
+    <div class="tag"><div class="prettify-tags">{{Tags}}</div></div>
+  </div>
+  <div class="prettify-field prettify-field--front" style="font-size: 35px">{{Keyword}}</div>
+
+
+  <hr id=answer>
+	
+  <div class="image-container" style='align-items: flex-end;'>
+	<div class="prettify-field prettify-field--front" style="font-size: 160px; margin:0px; font-family:Simsun;">{{Hanzi}}</div>
+  <div id="target"></div>
+	</div>
+	
+
+    <div class="inline-container">
+      <div style='font-family: Arial; font-size: 16px;'>{{Pinyin}} {{Sound}}		
+      {{edit:hint:Story}}
+    </div>
+
+     
+      <div class="image-container">
+  			{{Front (Picture)}}
+			 </div>
+
+  <div style='font-family: Arial; font-size: 12px; color: Gray;'>{{edit:- Extra Info (Pronunciation, personal connections, conjugations, etc)}} </div>
+
+</div>
+
+<script type="text/javascript">
+	var characters = "{{Hanzi}}".split("")
+	var js = document.createElement("script");
+	js.type = "text/javascript";
+	js.src = "https://cdn.jsdelivr.net/npm/hanzi-writer@2.2/dist/hanzi-writer.min.js";
+	js.onload = function() {
+		for (x of characters) {
+			var writer = HanziWriter.create('target', x, {
+				width: 200,
+				height: 200,
+				padding: 5,   
+				showOutline: true,
+				strokeAnimationSpeed: 1, 
+				delayBetweenStrokes: 100, // milliseconds
+				radicalColor: '#337ab7' // blue
+			});
+			writer.loopCharacterAnimation();
+		};
+	};
+	document.body.appendChild(js);
+</script>
+
+<!-- Prettify Split hierarchical tags -->
+<script>
+  // Split hierarchical tags
+  var tagsContainerEl = document.querySelectorAll('.prettify-tags > *')
+  if (tagsContainerEl.length > 0) {
+    var tags = []
+    tagsContainerEl.forEach((tagEl) => {
+      tagEl.classList.add('prettify-tag')
+      tags.push(tagEl.innerHTML)
+      tags.forEach((tag) => {
+        var childTag = tag.split('::').filter(Boolean)
+        tagEl.innerHTML = childTag[childTag.length - 1].trim()
+      })
+    })
+  } else {
+    tagsContainerEl = document.querySelector('.prettify-tags')
+    var tags = tagsContainerEl.innerHTML.split(' ').filter(Boolean)
+    var html = ''
+    tags.forEach((tag) => {
+      var childTag = tag.split('::').filter(Boolean)
+      html +=
+        "<span class='prettify-tag'>" +
+        childTag[childTag.length - 1] +
+        '</span>'
+    })
+    tagsContainerEl.innerHTML = html
+  }
+</script>
+
+
+
+<!-- Randomize fonts -->
+<script>
+var fonts = [
+  "'Microsoft YaHei'",
+  "'SimHei'",
+  "'SimSun'",
+  "'FangSong'",
+  "'KaiTi'",
+  "'STXihei'",
+  "'STKaiti'",
+  "'STSong'",
+  "'STZhongsong'",
+];
+
+
+var fontSize = ["34px", "31px", "32px", "33px"];
+
+var randFontIndex = Math.floor(Math.random() * fonts.length);
+var randFontSizeIndex = Math.floor(Math.random() * fontSize.length);
+
+document.documentElement.style.setProperty('--font-size-regular', fontSize[randFontSizeIndex]);
+document.documentElement.style.setProperty('--chinese-font', fonts[randFontIndex]);
+</script>   
+

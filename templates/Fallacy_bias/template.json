@@ -1,0 +1,14 @@
+{
+    "modelName": "Fallacy_bias",
+    "inOrderFields": [
+        "Name & Picture",
+        "Summary",
+        "Description",
+        "Example"
+    ],
+    "cardTemplates": [
+        "Card 1",
+        "Card 2",
+        "Card 4"
+    ]
+}

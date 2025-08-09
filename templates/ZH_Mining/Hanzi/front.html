@@ -1,0 +1,50 @@
+<div id="deck" deck_name="{{Deck}}"></div>
+<!---------- Header ------------->
+<header style="visibility: hidden"></header>
+
+<main>
+  <!--------- Vocab card ---------->
+  {{^*IsSentenceCard}}
+
+<button class="button" type="button" onclick="
+if (document.getElementById('ID').style.display=='none') {document.getElementById('ID').style.display=''} else {document.getElementById('ID').style.display='none'}">
+  <div lang="ja" class="front-vocab"><b>{{Expression}}</b></div>
+</button>
+
+<div class="spoiler" id="ID" style="display:none"> 
+  {{Sentence}}
+</div>
+
+</body>
+</html>
+
+
+{{/*IsSentenceCard}}
+
+
+  <!------- Sentence card --------->
+  {{#*IsSentenceCard}}
+  <div lang="ja" class="front-sentence">
+    {{#SentencePinyin}} {{kanji:SentencePinyin}} {{/SentencePinyin}}
+    {{^SentencePinyin}} {{kanji:Sentence}} {{/SentencePinyin}}
+ </div>
+  <div id="hint"></div>
+   {{/*IsSentenceCard}}
+</main>
+
+
+<script>
+  function toggleSpoiler(event) {
+    const spoiler = document.getElementById('ID');
+    spoiler.style.display = (spoiler.style.display === 'none' || spoiler.style.display === '') ? 'block' : 'none';
+    event.stopPropagation();
+  }
+
+  document.addEventListener('click', function(event) {
+    const spoiler = document.getElementById('ID');
+    const button = document.querySelector('.button');
+    if (!button.contains(event.target) && !spoiler.contains(event.target)) {
+      spoiler.style.display = 'none';
+    }
+  });
+</script>

@@ -1,0 +1,81 @@
+@import url("_Prettify_Nord.css");
+
+#importing font
+@font-face {
+  font-family: mali-regular;
+  src: url("_Mali-Regular.ttf");
+}
+
+
+
+/* CONTAINER FOR YOUR CARDS */
+:root {
+    --card-text-align: center;
+}
+
+/* ----------------------IMAGES---------------------- */
+img {
+    border-radius: var(--card-border-radius);
+    display: inline;
+    max-height: 150px;
+    max-width: 400px;
+    opacity: 0.7;
+    transition: max-width 0.2s, max-height 0.2s;
+}
+
+img:hover {
+    max-height: 30vh;
+    max-width: 100%;
+    opacity: 1;
+}
+
+.image-container {
+    display: box;
+    justify-content: center; /* Centers the images horizontally */
+    align-items: center;
+    gap: 0px; /* Adjusts the space between images */
+    margin: 1em;
+}
+
+.image-container img {
+    max-width: 45%; /* Ensures images fit within the container */
+    height: auto;
+    margin: 0px;
+}
+
+.prettify-field--front {
+    font-family: 'Noto Serif Thai';
+    font-size: 56px;
+    margin: auto;
+}
+
+.mobile .prettify-tags {
+    display: none;
+}
+
+/*Start of style added by resize image add-on*/
+.mobile .card img {height:unset !important; width:unset !important;}
+/*End of style added by resize image add-on*/
+
+
+
+#show-rules-btn {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+  }
+  #show-rules-btn:hover {
+    background-color: #666;
+  }
+  #mnemonic-rules, #phonetic {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+  }

@@ -1,0 +1,13 @@
+@import url("_Prettify_Nord.css");
+
+.card {
+ font-family: Arial;
+ font-size: 26px;
+ text-align: center;
+ color: black;
+ background-color: white;
+}
+
+.prettify-flashcard {
+	text-align: center;
+}
